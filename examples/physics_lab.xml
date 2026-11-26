@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+  <value type="dict">
+    <experiment type="dict">
+      <repeats type="number">1e1</repeats>
+      <heightsM type="array">
+        <item type="number">5.0e-1</item>
+        <item type="number">1.0e0</item>
+        <item type="number">1.5e0</item>
+        <item type="number">2.0e0</item>
+      </heightsM>
+      <expected type="number">9.81e0</expected>
+      <roomKelvin type="number">2.93e2</roomKelvin>
+    </experiment>
+    <sensors type="array">
+      <item type="dict">
+        <resolution type="number">1.0e-3</resolution>
+        <samplingHz type="number">1e3</samplingHz>
+      </item>
+      <item type="dict">
+        <resolution type="number">5.0e-4</resolution>
+        <samplingHz type="number">2e3</samplingHz>
+      </item>
+    </sensors>
+    <calibration type="dict">
+      <offsets type="array">
+        <item type="array">
+          <item type="number">0e0</item>
+          <item type="number">1.2e-3</item>
+        </item>
+        <item type="array">
+          <item type="number">-3.5E-4</item>
+          <item type="number">0e0</item>
+        </item>
+      </offsets>
+      <maxError type="number">2.5e-2</maxError>
+    </calibration>
+  </value>
+</config>

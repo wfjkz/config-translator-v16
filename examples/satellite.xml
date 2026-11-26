@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+  <value type="dict">
+    <orbit type="dict">
+      <heightM type="number">5.5e5</heightM>
+      <planetRadiusM type="number">6.371e6</planetRadiusM>
+      <inclinationDeg type="number">9.76e1</inclinationDeg>
+      <periodS type="number">5.7e3</periodS>
+    </orbit>
+    <radio type="dict">
+      <main type="dict">
+        <frequencyHz type="number">4.37e8</frequencyHz>
+        <powerW type="number">2e0</powerW>
+      </main>
+      <backup type="dict">
+        <frequencyHz type="number">4.37e8</frequencyHz>
+        <powerW type="number">2e0</powerW>
+      </backup>
+      <sessionsPerDay type="number">4e0</sessionsPerDay>
+    </radio>
+    <power type="dict">
+      <panelsW type="array">
+        <item type="number">7.5e0</item>
+        <item type="number">7.5e0</item>
+        <item type="number">7.5e0</item>
+        <item type="number">7.5e0</item>
+      </panelsW>
+      <battery type="dict">
+        <minCharge type="number">2.0e-1</minCharge>
+        <maxCharge type="number">9.5e-1</maxCharge>
+      </battery>
+    </power>
+  </value>
+</config>
