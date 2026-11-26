@@ -9,7 +9,8 @@
 
 import pyparsing as pp
 
-from nodes import Array, Dictionary, Entry, Number
+from nodes import (Array, Definition, Dictionary, Entry, Number,
+                   Reference)
 
 NUMBER_PATTERN = r"[+-]?\d+\.?\d*[eE][+-]?\d+(?![\w.])"
 NAME_PATTERN = r"[a-zA-Z]+"
@@ -62,17 +63,41 @@ def make_dictionary(value, name):
     return dictionary
 
 
+def make_reference(name):
+    """Вычисление константы на этапе трансляции: #{имя}."""
+    reference = (pp.Suppress("#{") - name - pp.Suppress("}")).set_name(
+        "#{name}")
+    reference.set_parse_action(
+        lambda text, loc, tokens: Reference(tokens[0], pp.lineno(loc, text)))
+    return reference
+
+
+def make_definition(value, name):
+    """Объявление константы: (define имя значение);"""
+    definition = (pp.Suppress("(") + pp.Keyword("define").suppress() - name
+                  - value - pp.Suppress(")") - pp.Suppress(";")).set_name(
+        "(define name value);")
+    definition.set_parse_action(
+        lambda text, loc, tokens: Definition(tokens[0], tokens[1],
+                                             pp.lineno(loc, text)))
+    return definition
+
+
 def build_grammar():
     """Строит грамматику всего файла конфигурации.
 
-    Файл — последовательность значений: чисел, массивов и словарей.
+    Файл — последовательность объявлений констант и значений.
+    Значение — число, массив, словарь или #{имя} константы.
     Комментарии || ... и =begin ... =cut пропускаются в любом месте.
     """
     name = make_name()
-    value = pp.Forward()
+    value = pp.Forward().set_name("value")
     value <<= (make_number() | make_array(value)
-               | make_dictionary(value, name)).set_name("value")
-    program = pp.ZeroOrMore(~pp.StringEnd() - value) + pp.StringEnd()
+               | make_dictionary(value, name)
+               | make_reference(name)).set_name("value")
+    statement = (make_definition(value, name) | value).set_name(
+        "value or (define name value);")
+    program = pp.ZeroOrMore(~pp.StringEnd() - statement) + pp.StringEnd()
     program.ignore(pp.Regex(LINE_COMMENT))
     program.ignore(pp.Regex(BLOCK_COMMENT))
     return program

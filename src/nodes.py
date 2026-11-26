@@ -34,3 +34,20 @@ class Dictionary:
 
     entries: list
     line: int
+
+
+@dataclass
+class Definition:
+    """Объявление константы: (define имя значение);"""
+
+    name: str
+    value: object
+    line: int
+
+
+@dataclass
+class Reference:
+    """Вычисление константы: #{имя}."""
+
+    name: str
+    line: int
